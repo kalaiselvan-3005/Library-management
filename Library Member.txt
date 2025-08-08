@@ -1,0 +1,282 @@
+Member Maintainance MODULE API's:
+
+1. Register Member API:
+
+Method: POST
+
+URL: /Members/registerMember
+
+Request:
+
+{
+    "memberName": "Chrish",
+    "memberShipEndDate": "2024-12-25",
+    "memberaddress": "No 901 Main St, NewYork",
+    "memberMobileNumber": "+91 9049034852",
+    "memberWorkStatus": "student",
+    "memberEmail": "chrish@mailinator.com"
+}   
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Member successfully registered with the MemberId: 937313"
+}
+
+
+
+2.Update Member Details API :
+
+Method: PUT
+
+URL: /Members/updateMemberDetails
+
+Request : 
+
+{
+    "memberId":937313,
+    "memberName":"John",
+    "memberEmail": "john@mailinator.com",
+    "memberMobileNumber": "+91 9049134852",
+    "memberWorkStatus": "Employed"
+} 
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Member data updated successfully. for the Member 937313"
+}
+
+
+3.Get Member By Id API :
+
+Method: GET
+
+URL: /Members/getMemberById/937313
+
+Request : 
+
+Nill
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "memberId": 937313,
+        "memberIdentity": 14,
+        "memberName": "John",
+        "memberShipStartDate": "2024-12-24",
+        "memberShipEndDate": "2025-01-24",
+        "memberShipStatus": "ACTIVE",
+        "memberaddress": "No 901 Main St, NewYork",
+        "memberMobileNumber": "+91 9049134852",
+        "memberWorkStatus": "Employed",
+        "memberEmail": "john@mailinator.com"
+    }
+}
+
+
+3.Update Member Status API :
+
+Method: PUT
+
+URL: /Members/updateMemberStatus
+	
+RequestParam :
+
+Id     : 937313
+status : DEACTIVE
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Member Status updated to deactive successfully."
+}
+
+RequestParam :
+
+Id                  : 937313
+status              : ACTIVE
+membership End Date : 2024-12-31
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Member Status updated to active successfully."
+}
+
+RequestParam :
+
+Id                  : 937313
+status              : DELETE
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Member Status updated to DELETE successfully."
+}
+
+4)Get Members By Id or Status:
+
+Method: GET
+
+URL: /Members/getByStatusOrId
+
+RequestParam :
+
+Id                  : 937313
+status              : ACTIVE
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "memberId": 937313,
+        "memberIdentity": 14,
+        "memberName": "John",
+        "memberShipStartDate": "2024-12-24",
+        "memberShipEndDate": "2025-03-24",
+        "memberShipStatus": "ACTIVE",
+        "memberaddress": "No 901 Main St, NewYork",
+        "memberMobileNumber": "+91 9049134852",
+        "memberWorkStatus": "Employed",
+        "memberEmail": "john@mailinator.com"
+    }
+}
+
+4)Get Members By Id or Status:
+
+Method: GET
+
+URL: /Members/getAllMembers
+
+RequestParam :
+
+length        : 10
+start         : 0
+order         : DESC
+MemberStatus  : DEACTIVE
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "totalRecords": 14,
+        "fetchedRecords": 8,
+        "data": [
+            {
+                "memberId": 626699,
+                "memberIdentity": 13,
+                "memberName": "Ravichandran P",
+                "memberShipStartDate": "2024-12-19",
+                "memberShipEndDate": "2024-12-20",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 901 Main St, Delhi",
+                "memberMobileNumber": "+91 8943894398",
+                "memberWorkStatus": "student",
+                "memberEmail": "ravichandranp@mailinator.com"
+            },
+            {
+                "memberId": 298331,
+                "memberIdentity": 9,
+                "memberName": "Kalaiselvan G",
+                "memberShipStartDate": "2024-12-16",
+                "memberShipEndDate": "2024-12-17",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 901 Main St, Mumabai",
+                "memberMobileNumber": "+91 6381777634",
+                "memberWorkStatus": "student",
+                "memberEmail": "selvanGG@mailinator.com"
+            },
+            {
+                "memberId": 153518,
+                "memberIdentity": 8,
+                "memberName": "Kalaiselvan G",
+                "memberShipStartDate": "2024-12-13",
+                "memberShipEndDate": "2024-12-28",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 901 Main St, chennai",
+                "memberMobileNumber": "+91 7381877634",
+                "memberWorkStatus": "student",
+                "memberEmail": "selvanG@mailinator.com"
+            },
+            {
+                "memberId": 270329,
+                "memberIdentity": 6,
+                "memberName": "Sai Kishore",
+                "memberShipStartDate": "2024-12-11",
+                "memberShipEndDate": "2024-12-12",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 99 Main St, trichy",
+                "memberMobileNumber": "+91 9697889687",
+                "memberWorkStatus": "student",
+                "memberEmail": "sai@mailinator.com"
+            },
+            {
+                "memberId": 771793,
+                "memberIdentity": 5,
+                "memberName": "Sri G",
+                "memberShipStartDate": "2024-12-10",
+                "memberShipEndDate": "2024-12-13",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 99 Main St, chennai",
+                "memberMobileNumber": "+91 8945498542",
+                "memberWorkStatus": "student",
+                "memberEmail": "kalaiselvanofficial2003@gmail.com"
+            },
+            {
+                "memberId": 519385,
+                "memberIdentity": 4,
+                "memberName": "Kalaiselvan G",
+                "memberShipStartDate": "2024-12-09",
+                "memberShipEndDate": "2024-12-09",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 99 Main St, chennai",
+                "memberMobileNumber": "+91 8912493498",
+                "memberWorkStatus": "student",
+                "memberEmail": "kalaiselvan@mailinator.com"
+            },
+            {
+                "memberId": 885484,
+                "memberIdentity": 3,
+                "memberName": "Arun A P",
+                "memberShipStartDate": "2024-12-09",
+                "memberShipEndDate": "2024-12-09",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 99 Main St, Hydrabad",
+                "memberMobileNumber": "+91 9202493498",
+                "memberWorkStatus": "student",
+                "memberEmail": "arun@mailinator.com"
+            },
+            {
+                "memberId": 769580,
+                "memberIdentity": 1,
+                "memberName": "Tarun P",
+                "memberShipStartDate": "2024-12-09",
+                "memberShipEndDate": "2024-12-12",
+                "memberShipStatus": "DEACTIVE",
+                "memberaddress": "No 99 Main St, Hydrabad",
+                "memberMobileNumber": "+91 8172493498",
+                "memberWorkStatus": "student",
+                "memberEmail": "Tarun@mailinator.com"
+            }
+        ]
+    }
+}
+

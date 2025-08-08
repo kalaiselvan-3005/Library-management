@@ -1,0 +1,194 @@
+
+1) Add Penalty for the Transaction
+	
+Method: POST
+
+URL:/Penalty/add
+
+Request Param:
+
+TransactionId=247
+amount=100
+reason=destroyed
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "penaltyId": 15,
+        "amount": 100,
+        "reason": "destroyed",
+        "status": "Pending",
+        "paymentDate": null,
+        "paymentInitializedDate": "2025-01-23",
+        "lastExtraPenaltyAddedDate": null,
+        "createdDate": "2025-01-23",
+        "updatedDate": null,
+        "extraPenaltyAddedFlag": "N",
+        "extraPenaltyAmount": 0
+    }
+}
+
+2)Pay Penalty for the pending payment
+
+Method: POST
+
+URL:/Penalty/pay
+
+Request Param:
+
+penaltyId=3
+amount=10.00
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Penalty paid successfully"
+}
+
+3) List all penalties
+
+Method: POST
+
+URL:/Penalty/getPenalty
+
+Request Param:
+
+length=10
+start=0
+order=asc
+paymentStatus=pending
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "totalRecords": 12,
+        "fetchedRecords": 10,
+        "data": [
+            {
+                "penaltyId": 1,
+                "transactionId": 243,
+                "memberId": 801907,
+                "bookId": 473613,
+                "amount": 10.00,
+                "penaltyAddedFlag": "Y",
+                "penaltyAmount": null,
+                "reason": "Book not yet Returned",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 5,
+                "transactionId": 248,
+                "memberId": 801907,
+                "bookId": 914605,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 8,
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 9,
+                "transactionId": 248,
+                "memberId": 801907,
+                "bookId": 914605,
+                "amount": 4.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "Book not yet Returned",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 10,
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 11,
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 12,
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 13,
+                "transactionId": 249,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 4.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "Book not yet Returned",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 14,
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            },
+            {
+                "penaltyId": 15,
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "amount": 100.00,
+                "penaltyAddedFlag": "N",
+                "penaltyAmount": null,
+                "reason": "destroyed",
+                "status": "Pending",
+                "paymentDate": null
+            }
+        ]
+    }
+}

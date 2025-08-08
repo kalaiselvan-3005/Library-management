@@ -1,0 +1,290 @@
+Books Maintainance MODULE API's:
+
+1. Add New Book API:
+
+Method: POST
+
+URL: /Books/addNewBook
+
+Request:
+
+{
+    "title": "PHP Advance",
+    "language": "English",
+    "author": "Jason",
+    "totalCount": 4
+  }
+  
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "New book added successfully with this Book ID: 914605"
+}
+
+2.Get Most Borrowed Book API:
+
+Method: GET
+
+URL: /Books/getmostborrowedBook
+
+Request:
+
+Nill
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "bookId": 926889,
+        "bookIdentity": 3,
+        "title": "Fire of Wings",
+        "language": "English",
+        "author": "hendry",
+        "bookRegistrationDate": "12-10-2024",
+        "bookDeletedDate": null,
+        "totalCount": 2,
+        "bookStatus": "Available",
+        "borrowedCount": 84
+    }
+}
+
+3.Update Book Details API:
+
+Method: PUT
+
+URL: /Books/updateBookDetails
+
+Request:
+
+{
+  "bookId":914605,    
+  "author":"Hendry Jason",
+  "title": "Advance PHP"
+}
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Book updated successfully"
+}
+
+3.Update Book Details API:
+
+Method: PUT
+
+URL: /Books/updateBookDetails
+
+Request:
+
+{
+  "bookId":914605,    
+  "author":"Hendry Jason",
+  "title": "Advance PHP"
+}
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Book updated successfully"
+}
+
+5.Get Book by Status API: 
+
+Method : GET
+
+URL: /Books/getBookbyStatus
+
+RequestParam:
+
+Status : Available or Borrowed
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": [
+        {
+            "bookId": 157998,
+            "bookIdentity": 2,
+            "title": "The Circle",
+            "language": "English",
+            "author": "Allen shaw",
+            "bookRegistrationDate": "12-09-2024",
+            "bookDeletedDate": null,
+            "totalCount": 2,
+            "bookStatus": "Available",
+            "borrowedCount": 71
+        },
+        {
+            "bookId": 344553,
+            "bookIdentity": 5,
+            "title": "Python Advance",
+            "language": "English",
+            "author": "william alley",
+            "bookRegistrationDate": "12-12-2024",
+            "bookDeletedDate": "12-18-2024",
+            "totalCount": 2,
+            "bookStatus": "Available",
+            "borrowedCount": 7
+        },
+        {
+            "bookId": 473613,
+            "bookIdentity": 6,
+            "title": "Python Advance",
+            "language": "English",
+            "author": "william alley",
+            "bookRegistrationDate": "12-18-2024",
+            "bookDeletedDate": null,
+            "totalCount": 10,
+            "bookStatus": "Available",
+            "borrowedCount": 44
+        },
+        {
+            "bookId": 899605,
+            "bookIdentity": 4,
+            "title": "Advance Java",
+            "language": "English",
+            "author": "james",
+            "bookRegistrationDate": "12-11-2024",
+            "bookDeletedDate": null,
+            "totalCount": 2,
+            "bookStatus": "Available",
+            "borrowedCount": 27
+        },
+        {
+            "bookId": 914605,
+            "bookIdentity": 9,
+            "title": "Advance PHP",
+            "language": "English",
+            "author": "Hendry Jason",
+            "bookRegistrationDate": "12-24-2024",
+            "bookDeletedDate": null,
+            "totalCount": 4,
+            "bookStatus": "Available",
+            "borrowedCount": 0
+        }
+    ]
+}
+
+4.Get Book By ID API:
+
+Method: GET
+
+URL: /Books/getBookById/914605 
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "bookId": 914605,
+        "bookIdentity": 9,
+        "title": "Advance PHP",
+        "language": "English",
+        "author": "Hendry Jason",
+        "bookRegistrationDate": "12-24-2024",
+        "bookDeletedDate": null,
+        "totalCount": 4,
+        "bookStatus": "Available",
+        "borrowedCount": 0
+    }
+}
+
+5.Get Book By ID API:
+
+Method: GET
+
+URL:/Books/searchUsingFields?searchColumn=author&searchUsingFields=alley 
+
+RequestParam:
+
+searchUsingFields : author
+searchValue : alley
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": [
+        {
+            "bookId": 344553,
+            "bookIdentity": 5,
+            "title": "Python Advance",
+            "language": "English",
+            "author": "william alley",
+            "bookRegistrationDate": "12-12-2024",
+            "bookDeletedDate": null,
+            "totalCount": 2,
+            "bookStatus": "Available",
+            "borrowedCount": 7
+        }
+    ]
+	}
+	
+6.Get All Book API:
+
+Method: GET
+
+URL:/Books/getAllBooks
+
+RequestParam:
+
+star			  : 0
+length 			  : 10
+search 			  : java
+BookStatus Filter : available
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "totalRecords": 7,
+        "fetchedRecords": 1,
+        "data": [
+            {
+                "bookId": 899605,
+                "bookIdentity": 4,
+                "title": "Advance Java",
+                "language": "English",
+                "author": "james",
+                "bookRegistrationDate": "12-11-2024",
+                "bookDeletedDate": null,
+                "totalCount": 2,
+                "bookStatus": "Available",
+                "borrowedCount": 27
+            }
+        ]
+    }
+}
+	
+
+
+7.Get Available Book Pdf Generation API:
+
+Method: GET
+
+URL:/Books/getBookPDF
+
+RequestParam:
+ nill
+
+Response:
+
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Pdf Generated Successfully !"
+}

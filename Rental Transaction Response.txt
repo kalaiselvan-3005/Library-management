@@ -1,0 +1,361 @@
+1.Borrow Books API:
+
+Method: POST
+
+URL:/RentalTransactions/borrowBooks
+
+Request:
+ {
+  "memberId": 801907,
+  "books": [
+ {
+      "bookId": 937125,
+      "quantity": 1,
+      "returnDueDate": "2025-01-27"
+    },
+    {
+       "bookId": 914605,
+      "quantity": 2,
+      "returnDueDate": "2025-01-29" 
+    }
+  ]
+}
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Books borrowed successfully"
+}
+
+2.Return Books
+
+
+Method: POST
+
+URL:/RentalTransactions/returnBooks
+
+Request:
+ [
+
+  {
+    "bookId": 937125,
+    "quantity": 1,
+    "transactionId": 246
+  },
+  {
+    "bookId": 914605,
+    "quantity": 1,
+    "transactionId": 248
+  }
+]
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": [
+        {
+            "transactionId": 246,
+            "bookId": 937125,
+            "updatedStockCount": 9,
+            "returnStatus": "SUCCESS"
+        },
+        {
+            "transactionId": 248,
+            "bookId": 914605,
+            "updatedStockCount": 3,
+            "returnStatus": "SUCCESS"
+        }
+    ]
+}
+
+3.Get Rented Transaction History for the member
+
+
+Method: GET
+
+URL:/RentalTransactions/getRentedBooksByDate
+
+Request Param:
+
+member id        : 801907
+transaction date : 2025-01-23
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": [
+        {
+            "transactionId": 248,
+            "memberId": 801907,
+            "bookId": 914605,
+            "bookTittle": "Advance PHP",
+            "quantity": 2,
+            "bookReturnedQuantity": 1,
+            "borrowedDate": "01-23-2025",
+            "returnDueDate": "01-29-2025",
+            "actualReturnedDate": "01-22-2025",
+            "bookRentalStatus": "Borrowed"
+        },
+        {
+            "transactionId": 247,
+            "memberId": 801907,
+            "bookId": 937125,
+            "bookTittle": "c# Advance",
+            "quantity": 1,
+            "bookReturnedQuantity": 0,
+            "borrowedDate": "01-23-2025",
+            "returnDueDate": "01-27-2025",
+            "actualReturnedDate": null,
+            "bookRentalStatus": "Borrowed"
+        }
+    ]
+}
+
+4)get Not Returned Books
+
+
+Method: GET
+
+URL:/RentalTransactions/getNotReturnedBooks
+
+Request Param:
+
+Nil	
+
+Response:
+{
+    "status": "OK",
+    "message": "Not_Returned_Books",
+    "object": [
+        {
+            "transactionId": 249,
+            "memberId": 801907,
+            "bookId": 937125,
+            "bookTittle": "c# Advance",
+            "quantity": 1,
+            "bookReturnedQuantity": 0,
+            "borrowedDate": "01-23-2025",
+            "returnDueDate": "01-23-2025",
+            "actualReturnedDate": null,
+            "bookRentalStatus": "Borrowed"
+        }
+    ]
+}
+
+4)get Not Returned Books
+
+
+Method: GET
+
+URL:/RentalTransactions/getNotReturnedBooks
+
+Request Param:
+
+Nil	
+
+Response:
+{
+    "status": "OK",
+    "message": "Not_Returned_Books",
+    "object": [
+        {
+            "transactionId": 249,
+            "memberId": 801907,
+            "bookId": 937125,
+            "bookTittle": "c# Advance",
+            "quantity": 1,
+            "bookReturnedQuantity": 0,
+            "borrowedDate": "01-23-2025",
+            "returnDueDate": "01-23-2025",
+            "actualReturnedDate": null,
+            "bookRentalStatus": "Borrowed"
+        }
+    ]
+}
+
+5) Get top3 favourite books for member
+
+Method: GET
+
+URL:/RentalTransactions/getTop3FavoriteAuthorsBooks
+
+Request Param:
+
+member id : 801907	
+
+Response:
+{
+    "status": "OK",
+    "message": "Top_3_favorite_books_for_member",
+    "object": [
+        {
+            "bookId": 926889,
+            "bookIdentity": 3,
+            "title": "Fire of Wings",
+            "language": "English",
+            "author": "hendry",
+            "bookRegistrationDate": "12-10-2024",
+            "bookDeletedDate": null,
+            "totalCount": 2,
+            "bookStatus": "Available",
+            "borrowedCount": 84
+        },
+        {
+            "bookId": 157998,
+            "bookIdentity": 2,
+            "title": "The Circle",
+            "language": "English",
+            "author": "Allen shaw",
+            "bookRegistrationDate": "12-09-2024",
+            "bookDeletedDate": null,
+            "totalCount": 2,
+            "bookStatus": "Available",
+            "borrowedCount": 71
+        },
+        {
+            "bookId": 473613,
+            "bookIdentity": 6,
+            "title": "Python Advance",
+            "language": "English",
+            "author": "william alley",
+            "bookRegistrationDate": "12-18-2024",
+            "bookDeletedDate": null,
+            "totalCount": 10,
+            "bookStatus": "Available",
+            "borrowedCount": 44
+        }
+    ]
+}
+
+6) Get Transaction By ID
+	
+Method: GET
+
+URL:/RentalTransactions/getTransactionById/231
+
+Request Param:
+nill	
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "transactionId": 231,
+        "memberId": 801907,
+        "bookId": 473613,
+        "bookTittle": "Python Advance",
+        "quantity": 2,
+        "bookReturnedQuantity": 2,
+        "borrowedDate": "12-18-2024",
+        "returnDueDate": "12-20-2024",
+        "actualReturnedDate": "12-20-2024",
+        "bookRentalStatus": "Returned"
+    }
+}
+
+7) Get All Transaction
+	
+Method: GET
+
+URL:/RentalTransactions/getAllTransactions
+
+Request Param:
+
+length=10
+start=0
+order=desc
+rentalstatus=borrowed
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": {
+        "totalRecords": 240,
+        "fetchedRecords": 5,
+        "data": [
+            {
+                "transactionId": 251,
+                "memberId": 801907,
+                "bookId": 937125,
+                "bookTittle": "c# Advance",
+                "quantity": 1,
+                "bookReturnedQuantity": 0,
+                "borrowedDate": "01-23-2025",
+                "returnDueDate": "01-24-2025",
+                "actualReturnedDate": null,
+                "bookRentalStatus": "Borrowed"
+            },
+            {
+                "transactionId": 250,
+                "memberId": 801907,
+                "bookId": 937125,
+                "bookTittle": "c# Advance",
+                "quantity": 1,
+                "bookReturnedQuantity": 0,
+                "borrowedDate": "01-23-2025",
+                "returnDueDate": "01-24-2025",
+                "actualReturnedDate": null,
+                "bookRentalStatus": "Borrowed"
+            },
+            {
+                "transactionId": 249,
+                "memberId": 801907,
+                "bookId": 937125,
+                "bookTittle": "c# Advance",
+                "quantity": 1,
+                "bookReturnedQuantity": 0,
+                "borrowedDate": "01-23-2025",
+                "returnDueDate": "01-23-2025",
+                "actualReturnedDate": null,
+                "bookRentalStatus": "Borrowed"
+            },
+            {
+                "transactionId": 248,
+                "memberId": 801907,
+                "bookId": 914605,
+                "bookTittle": "Advance PHP",
+                "quantity": 2,
+                "bookReturnedQuantity": 1,
+                "borrowedDate": "01-23-2025",
+                "returnDueDate": "01-29-2025",
+                "actualReturnedDate": "01-22-2025",
+                "bookRentalStatus": "Borrowed"
+            },
+            {
+                "transactionId": 247,
+                "memberId": 801907,
+                "bookId": 937125,
+                "bookTittle": "c# Advance",
+                "quantity": 1,
+                "bookReturnedQuantity": 0,
+                "borrowedDate": "01-23-2025",
+                "returnDueDate": "01-27-2025",
+                "actualReturnedDate": null,
+                "bookRentalStatus": "Borrowed"
+            }
+        ]
+    }
+}
+
+
+8) Get All Transaction PDF
+	
+Method: GET
+
+URL:/RentalTransactions/getTransactionPDF
+
+Request Param:
+
+Nill
+
+Response:
+{
+    "status": "OK",
+    "message": "SUCCESS",
+    "object": "Transactions PDF Successfully Generated"
+}
